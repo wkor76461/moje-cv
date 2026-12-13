@@ -1,0 +1,30 @@
+{
+"wyksztalcenie": [
+{
+"okres": "2025 – obecnie",
+"opis": "Akademia Finansów i Biznesu Vistula Filia w Olsztynie, Kierunek: Informatyka (inżynier)"
+},
+{
+"okres": "2020 – 2025",
+"opis": "Zespół Szkół Elektronicznych i Telekomunikacyjnych w Olsztynie, Profil: Technik Informatyk"
+}
+],
+"doswiadczenie": [
+{
+"okres": "Zlecenia freelancerskie (2025 – obecnie)",
+"opis": "Wykonanie i uruchomienie prostych stron wizytówek dla lokalnego warsztatu samochodowego oraz gabinetu fizjoterapii."
+}
+],
+"umiejetnosci": [
+"Tworzenie stron w HTML, CSS i podstawy JavaScript",
+"Podstawy obsługi platformy GitHub",
+"Praca z systemami Linux i Windows",
+"Język angielski B2",
+"Prawo jazdy kat. B"
+],
+"zainteresowania": [
+"Tworzenie prostych aplikacji i stron internetowych",
+"Sprzęt komputerowy i majsterkowanie przy elektronice",
+"Nowe technologie oraz oprogramowanie open source"
+]
+}

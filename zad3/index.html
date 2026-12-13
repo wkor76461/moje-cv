@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje CV - John Doe</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <h1>John Doe</h1>
+        <address>
+            <p>Email: <a href="mailto:email@example.com">email@example.com</a></p>
+            <p>Telefon: <a href="tel:123456789">123 456 789</a></p>
+        </address>
+        <div class="przyciski">
+            <button type="button" id="przycisk-motywu" aria-pressed="false">
+                <span class="ikona" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </span>
+                <span class="etykieta">Tryb ciemny</span>
+            </button>
+
+            <button type="button" id="przycisk-sekcji" aria-expanded="false" aria-controls="sekcja-zainteresowania" disabled>
+                <span class="ikona" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </span>
+                <span class="etykieta">Pokaż zainteresowania</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>Krótki opis</h2>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+        </section>
+
+        <div id="status-cv" class="status-komunikat" role="status" aria-live="polite"></div>
+
+        <div id="sekcje-dynamiczne"></div>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+:root {
+    --bg-color: #faf9f6;
+    --text-color: #2b2b2b;
+    --heading-color: #1a1a1a;
+    --muted-color: #555555;
+    --accent-color: #2c5e4f;
+    --accent-hover: #21493d;
+    --border-color: #dcd9d0;
+
+    --btn-bg: #ffffff;
+    --btn-text: #2c5e4f;
+    --btn-border: #2c5e4f;
+    --btn-hover-bg: #2c5e4f;
+    --btn-hover-text: #ffffff;
+    --btn-shadow: rgba(44, 94, 79, 0.14);
+    --btn-active-bg: #eef5f2;
+
+    --status-bg: #f1f4f2;
+    --status-border: #cfdcd6;
+    --error-bg: #fdf2f2;
+    --error-border: #e5b3b3;
+    --error-text: #9b2226;
+}
+
+body.ciemny-motyw {
+    --bg-color: #161a18;
+    --text-color: #e4e6e3;
+    --heading-color: #f5f7f5;
+    --muted-color: #a6b0aa;
+    --accent-color: #63b096;
+    --accent-hover: #7cc4ac;
+    --border-color: #2c3531;
+
+    --btn-bg: #1e2522;
+    --btn-text: #7cc4ac;
+    --btn-border: #63b096;
+    --btn-hover-bg: #63b096;
+    --btn-hover-text: #121715;
+    --btn-shadow: rgba(0, 0, 0, 0.35);
+    --btn-active-bg: #26332e;
+
+    --status-bg: #1d2421;
+    --status-border: #2e3b35;
+    --error-bg: #2d1b1d;
+    --error-border: #6b2d32;
+    --error-text: #f3a6ab;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    border-top: 6px solid var(--accent-color);
+    overflow-wrap: break-word;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+header,
+main {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    padding-bottom: 22px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color);
+    transition: border-color 0.25s ease;
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: var(--heading-color);
+    transition: color 0.25s ease;
+}
+
+address {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-style: normal;
+    color: var(--muted-color);
+}
+
+address p {
+    margin: 0;
+}
+
+address a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+address a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+.przyciski {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.przyciski button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--btn-text);
+    background-color: var(--btn-bg);
+    border: 1.5px solid var(--btn-border);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px var(--btn-shadow);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.przyciski button:hover:not(:disabled) {
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px var(--btn-shadow);
+}
+
+.przyciski button:active:not(:disabled) {
+    transform: translateY(0);
+    background-color: var(--btn-active-bg);
+    color: var(--btn-text);
+}
+
+.przyciski button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.przyciski button:focus-visible,
+.przycisk-ponow:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.przyciski button .ikona {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+}
+
+.przyciski button .ikona svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.25s ease;
+}
+
+#przycisk-sekcji[aria-expanded="true"] .ikona svg {
+    transform: rotate(180deg);
+}
+
+.status-komunikat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background-color: var(--status-bg);
+    border: 1px solid var(--status-border);
+    color: var(--text-color);
+    font-size: 15px;
+}
+
+.status-komunikat.ukryty {
+    display: none;
+}
+
+.status-komunikat.blad {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: var(--error-bg);
+    border-color: var(--error-border);
+    color: var(--error-text);
+}
+
+.status-komunikat.blad strong {
+    font-size: 16px;
+}
+
+.status-komunikat.blad p {
+    margin: 0;
+}
+
+.status-komunikat .podpowiedz {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.przycisk-ponow {
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--error-text);
+    background-color: transparent;
+    border: 1.5px solid var(--error-text);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.przycisk-ponow:hover {
+    background-color: var(--error-text);
+    color: var(--bg-color);
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid var(--border-color);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: obracanie 0.8s linear infinite;
+}
+
+@keyframes obracanie {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+section {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+}
+
+#sekcje-dynamiczne section {
+    border-top: 1px solid var(--border-color);
+    transition: border-color 0.25s ease;
+}
+
+section.ukryta {
+    display: none;
+}
+
+section.widoczna-animacja {
+    animation: pojawienieSekcji 0.3s ease forwards;
+}
+
+@keyframes pojawienieSekcji {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: var(--accent-color);
+    transition: color 0.25s ease;
+}
+
+section p {
+    margin: 0;
+}
+
+ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+li:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 20px 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .przyciski button {
+        flex: 1 1 auto;
+    }
+
+    section {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 18px 0;
+    }
+}
